@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "trimtab",
+  "version": "0.1.3",
+  "description": "Trimtab MCP connection and operating skills for Claude agents.",
+  "author": {
+    "name": "Archipelago AEC"
+  },
+  "homepage": "https://github.com/archipelagoaec/trimtab",
+  "repository": "https://github.com/archipelagoaec/trimtab",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "mcp",
+    "psa",
+    "erp",
+    "architecture",
+    "engineering"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Trimtab",
+        "shortDescription": "Projects, time and invoices",
+        "longDescription": "Connect to Trimtab and operate it: projects, time, fees, proposals and invoices over MCP.",
+        "category": "Productivity",
+        "capabilities": [],
+        "developerName": "Archipelago AEC"
+      }
+    }
+  }
+}

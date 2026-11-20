@@ -9,8 +9,12 @@ Confirm project, item or task, and date range before writing. When exactly one o
 visible, omit `orgId` and let Trimtab resolve it. When several are visible, call
 `organization.discover` and ask which organization by name; carry its discovered ID in the tool
 call. Never ask the person for an organization ID. Read the target structure first and never guess
-a record UUID. Use `timeEntry.create` with integer minutes and the user's facts;
+a record UUID. Use `timeEntry.create` with integer minutes and the user's facts, and a new
+`operationId` for each entry (two identical entries are two operations; resend the same one only
+when retrying that entry);
 choose `normal`, `extra` with `kindReason`, or `non_billable` rather than silently classifying.
+`timer.start`, `timer.stop` and `timer.cancel` each take a new `operationId` too, and the same one
+only when retrying that click.
 
 Read `time_entries` after each batch using `entry_date` and returned fields such as `minutes`,
 `kind`, `effective_kind`, `item_in_fee`, and `note`. Derive an open extra when
@@ -22,10 +26,10 @@ direction before acceptance.
 Use `timeEntry.move` for filing, `timeEntry.rekind` only for an authorised change to another
 person's kind, and `timesheet.submit` only when the user explicitly asks to submit.
 When explaining flagged entries, say that entries need attention when the item is not in the fee.
-Approval is a separate human MRTR step: `timesheet.approve` and `timesheet.approveMany` both stop
-for confirmation on MCP and the CLI door. For `approveMany`, present the elicitation's selected
-week count and total hours to the human; never approve on the agent's own authority.
-For a single-week approval, disclose the week summary and flagged count, and bind the confirmation to that count.
+Approval acts then tells: `timesheet.approve` and `timesheet.approveMany` run when called, and
+`timesheet.reopen` with a reason undoes an approval. Approve only weeks the person asked for. Report
+which weeks were approved and which were skipped, with the flagged count, and read `time_entries`
+for hours rather than inventing totals.
 
 For dictation, turn the user's notes into proposed entries, confirm ambiguous project, item, date,
 minutes, and kind choices, then submit the same typed `timeEntry.create` calls.
