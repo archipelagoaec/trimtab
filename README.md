@@ -30,11 +30,13 @@ For updates from this GitHub marketplace, enable **Sync automatically**, or sele
 
 ## Install in Codex
 
-Run these commands in a terminal, then start Codex. The first Trimtab tool call asks you to sign in.
+Run these commands in a terminal. The last one signs you in to Trimtab in your browser.
+Then start Codex.
 
 ```text
 codex plugin marketplace add archipelagoaec/trimtab
 codex plugin add trimtab@trimtab
+codex mcp login trimtab
 ```
 
 To update later, run `codex plugin marketplace upgrade trimtab`.
@@ -42,17 +44,25 @@ To update later, run `codex plugin marketplace upgrade trimtab`.
 
 ## Add to a ChatGPT workspace
 
-A ChatGPT workspace admin can import this marketplace for the workspace:
+A ChatGPT workspace admin imports the marketplace once:
 
 1. Open **Admin > Plugins** and select **Add > Import marketplace**.
 2. Enter `https://github.com/archipelagoaec/trimtab` as the source and select **Import marketplace**.
+3. Keep Trimtab **Available for installation**, and make sure members are allowed to use plugins.
 
-Each person then signs in to Trimtab with their own account the first time they use it.
-[OpenAI plugin management](https://learn.chatgpt.com/docs/enterprise/plugin-management), checked 2026-11-19.
+Each member then installs it:
+
+1. Open the **Plugins** tab, choose your workspace's tab, and open Trimtab.
+2. Select the plus button to install it, and connect it with your Trimtab account when asked.
+3. Start a new chat and ask ChatGPT to use Trimtab.
+
+If Trimtab shows **Desktop only**, install and use it from the ChatGPT desktop app.
+[OpenAI plugin management](https://learn.chatgpt.com/docs/enterprise/plugin-management) and
+[installing plugins](https://learn.chatgpt.com/docs/plugins), checked 2026-11-19.
 
 ## Use Trimtab
 
-Describe your task to load a matching skill, or use `/trimtab:feedback`,
+Describe your task to load a matching skill. In Claude Code you can also use `/trimtab:feedback`,
 `/trimtab:bug-report`, or `/trimtab:feature-request`.
 The connector requires access to a Trimtab organization.
 
