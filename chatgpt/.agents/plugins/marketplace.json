@@ -1,0 +1,13 @@
+{
+  "name": "trimtab-guide",
+  "plugins": [
+    {
+      "name": "trimtab-guide",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

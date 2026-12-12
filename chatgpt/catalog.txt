@@ -1,0 +1,8 @@
+skills/trimtab-corrections/SKILL.md
+skills/trimtab-log-a-week/SKILL.md
+skills/trimtab-month-end/SKILL.md
+skills/trimtab-pre-finalize/SKILL.md
+skills/trimtab-proposal-deposit/SKILL.md
+skills/trimtab-pst-classification/SKILL.md
+skills/trimtab-refusals/SKILL.md
+skills/trimtab-vocabulary/SKILL.md
